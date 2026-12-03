@@ -59,16 +59,3 @@ git-po-helper agent-run review --report po
 The primary reason is to simplify sharing and avoid visibility mistakes. Publishing each review report as a separate Gist requires creating a new Git repository each time and choosing its visibility. Accidentally creating a secret Gist makes the report harder for other contributors to discover, and those without its link cannot readily find it.
 
 By publishing reports in a single public repository, contributors can access them through a common location without having to configure visibility for each new report.
-
-A dedicated repository also offers several advantages:
-
-| Advantage | Description |
-| --- | --- |
-| Centralized archive | All review reports are collected in a single, well-organized location. |
-| Structured organization | Reports can be organized by Git release, language, and review iteration. |
-| Version history | A shared Git history makes changes across reports and review iterations easier to track and compare. |
-| Stable references | Reports can be linked by file path or commit-specific permalink from localization pull requests. |
-| Discoverability | Contributors can browse and search historical review results across languages and releases in one repository. |
-| Automation-friendly | Automated review workflows can add, update, and retrieve reports using standard Git operations against a single repository. |
-| Historical analysis | Accumulated reports provide a foundation for tracking translation quality and identifying recurring issues. |
-| Collaboration | Maintainers can manage review results using standard GitHub workflows, including pull requests and code review. |
