@@ -16,14 +16,16 @@
 
   1. "  (commit or discard the untracked or modified content in submodules)"
      - Severity: P1
-     - description: 术语错误：此处 commit 为动词（提交/记录），应译作“işleyin”，译文“gönder”（发送）把
-       commit 误当成 push。
+     - description: Terminology error: commit is a verb (record) here and should be
+       “işleyin”; the translation “gönder” (send) mistakes commit for push.
      - suggest-msgstr: "  (alt modüllerdeki izlenmeyen/değiştirilen içeriği
        işleyin veya at)"
 
   2. "GPG-sign rewritten commits"
      - Severity: P1
-     - description: 语义错误：原文是祈使动作“对重写后的提交进行 GPG 签名”，译文误解为“由 GPG-sign 重写的提交”。
+     - description: Semantic error: the original is the imperative “GPG-sign the
+       rewritten commits”; the translation misreads it as “commits rewritten by
+       GPG-sign”.
      - suggest-msgstr: "Yeniden yazılan işlemeleri GPG ile imzala"
 
   3. "Note: switching to '%s'.\\n\\nYou are in 'detached HEAD' state. You can
@@ -36,8 +38,8 @@
        -\\n\\nTurn off this advice by setting config variable
        advice.detachedHead to false\\n\\n"
      - Severity: P1
-     - description: 术语错误：“commit
-       them”应译为“işleyebilir”（提交），译文“gönderebilir”（发送）把 commit 误当成 push。
+     - description: Terminology error: “commit them” should be “işleyebilir”
+       (commit); the translation “gönderebilir” (send) mistakes commit for push.
      - suggest-msgstr: "Not: Şuraya geçiliyor: \\\"%s\\\".\\n\\nŞu anda 'ayrık
        HEAD' durumundasınız. Oraya buraya bakabilir, deneysel\\ndeğişiklikler
        yapıp işleyebilir veya başka bir dala geçerek yaptığınız\\ntüm
@@ -51,34 +53,39 @@
 
   4. "cannot squash %s (%s) that does not target base commit without '--edit'"
      - Severity: P1
-     - description: 语义反转：原文为“不指向基准提交（does not target base commit）的提交”才无法在无
-       --edit 时压缩，译文漏掉否定，变成了“指向基准提交的”。
+     - description: Semantic inversion: the original means commits that do NOT
+       target the base commit cannot be squashed without --edit; the translation
+       drops the negation and says “that target”.
      - suggest-msgstr: "\\\"--edit\\\" olmadan taban işlemeyi hedef almayan %s
        (%s) tıkıştırılamıyor"
 
   5. "use the commit stored in the index instead of the submodule HEAD"
      - Severity: P1
-     - description: 语义错误：原文是“使用索引中的提交，而不是子模块 HEAD
-       中的提交”，译文误写成“为了比较……”，既丢失“使用”也曲解了 instead of。
+     - description: Semantic error: the original means “use the commit stored in
+       the index instead of the submodule HEAD commit”; the translation says
+       “to compare…”, losing “use” and distorting instead of.
      - suggest-msgstr: "alt modül HEAD'i yerine indekste depolanan işlemeyi
        kullan"
 
   6. "warning: command update mode suggested for submodule '%s'\\n"
      - Severity: P1
-     - description: 语义反转：原文“suggested”是“建议（öneriliyor）”，译文写成“önerilmiyor”（不建议），含
-       义相反。
+     - description: Semantic inversion: “suggested” means “recommended
+       (öneriliyor)”, but the translation says “önerilmiyor” (not recommended),
+       the opposite meaning.
      - suggest-msgstr: "uyarı: '%s' alt modülü için komut güncellemesi
        öneriliyor\\n"
 
   7. "%s must be between 0 (exclusive) and 1, using default"
      - Severity: P2
-     - description: “(exclusive)”译为“(0 dışında)”冗余且语义不清，标准译法为“(hariç)”。
+     - description: “(exclusive)” is rendered as “(0 dışında)”, which is redundant
+       and unclear; the standard rendering is “(hariç)”.
      - suggest-msgstr: "%s, 0 (hariç) ve 1 arasında olmalıdır, varsayılan
        kullanılıyor"
 
   8. "%s must be non-negative, using default"
      - Severity: P2
-     - description: “negatif dışı”不规范，且与同文件其他条目使用的“negatif olmayan”不一致，应统一。
+     - description: “negatif dışı” is non-standard and inconsistent with
+       “negatif olmayan” used by other entries in the file; unify them.
      - suggest-msgstr: "%s negatif olmayan bir değer olmalı, varsayılan değer
        kullanılıyor"
 
@@ -88,7 +95,8 @@
        items\\n*          - choose all items\\n           - (empty) finish
        selecting\\n"
      - Severity: P2
-     - description: 一致性：“range”在上一提示中译为“aralık”，此处却用“erim”，同一界面内不一致。
+     - description: Consistency: “range” was rendered “aralık” in the previous
+       prompt but is “erim” here, inconsistent within the same interface.
      - suggest-msgstr: "İstem yardımı:\\n1          - tek bir öge seç\\n3-5
        - bir öge aralığı seç\\n2-3,6-9    - birden çok aralık seç\\nfoo
        - benzersiz ön eke dayanarak bir öge seç\\n-...       - belirtilen
@@ -97,8 +105,10 @@
 
   10. "Submodule '%s' (%s) unregistered for path '%s'\\n"
       - Severity: P2
-      - description: 语义偏差：“unregistered”表示已注销/移除注册，译文“kaydı
-        yapılmamış”（尚未注册）含义不同，且与“registered for path”条目应对应。
+      - description: Semantic mismatch: “unregistered” means deregistered or
+        removed from registration; “kaydı yapılmamış” (not yet registered) has a
+        different meaning and should correspond to the “registered for path”
+        entry.
       - suggest-msgstr: "'%s' alt modülü (%s), '%s' yolundan kaydı
         kaldırıldı\\n"
 
@@ -110,8 +120,9 @@
         refs/{heads,tags}/ prefix on the remote side.\\n\\nNeither worked, so
         we gave up. You must fully qualify the ref."
       - Severity: P2
-      - description: 术语与格式：refname 应为“başvuru adı”（“başvuru belirteci”是
-        refspec）；destination 应为“hedef”而非“kaynak”；括号“(örneğin …)”缺少右括号。
+      - description: Terminology and formatting: refname should be “başvuru adı”
+        (“başvuru belirteci” is refspec); destination should be “hedef”, not
+        “kaynak”; the parenthesis “(örneğin …)” is missing its closing bracket.
       - suggest-msgstr: "Sağladığınız hedef tam bir başvuru adı değil (örneğin
         \\\"refs/\\\"\\nile başlamıyor). Bununla ne demek istediğinizi anlamaya
         çalıştık:\\n\\n- Uzak konumda '%s' ile eşleşen bir başvuru aradık.\\n-
@@ -125,7 +136,9 @@
         use\\n\\n    git push %s HEAD:%s\\n\\nTo push to the branch of the same
         name on the remote, use\\n\\n    git push %s HEAD\\n%s%s"
       - Severity: P2
-      - description: 拼写一致性：术语表中 upstream 为“üst kaynak”（两词），此处误连写为“üstkaynağa”。
+      - description: Spelling consistency: the glossary uses “üst kaynak” (two
+        words) for upstream, but it is misspelled as the single word
+        “üstkaynağa” here.
       - suggest-msgstr: "Geçerli dalınızın üst kaynak dalı, geçerli dalınızın
         adıyla\\neşleşmiyor. Uzak konumdaki üst kaynağa itmek için şunu
         kullanın:\\n\\n    git push %s HEAD:%s\\n\\nUzak konumdaki aynı adlı
@@ -133,7 +146,8 @@
 
   13. "You are in the middle of an am session."
       - Severity: P2
-      - description: 译文添加了原文没有的“(öhm)”拟声注释，会干扰用户理解；直接保留命令名“am”即可。
+      - description: The translation adds an “(öhm)” onomatopoeia absent from
+        the original, which distracts users; keep the command name “am” as-is.
       - suggest-msgstr: "Bir \\\"am\\\" oturumunun tam ortasındasınız."
 
   14. "You're on a case-insensitive filesystem, and the remote you are\\ntrying
@@ -148,9 +162,10 @@
         tools other than Git to access this\\nrepository it may not be an
         option to migrate to reftables.\\n"
       - Severity: P2
-      - description: 语法与一致性:“Git'ten farklı bir
-        araçlar”中“bir”与复数“araçlar”冲突；“reftable”在前文保留原文，结尾却译作“başvuru
-        tabloları”；“may not be an option”译为“değildir”丢失了“可能”语气。
+      - description: Grammar and consistency: “Git'ten farklı bir araçlar”
+        conflicts (“bir” with the plural “araçlar”); “reftable” is kept as-is
+        earlier but translated “başvuru tabloları” at the end; “may not be an
+        option” loses the “may” modality by becoming “değildir”.
       - suggest-msgstr: "Büyük/küçük harfe duyarsız bir dosya sistemindesiniz
         ve getirmeye\\nçalıştığınız uzak konumda harf biçiminden dolayı farklar
         içeren\\nbaşvurular var. Bu tür başvuruları \\\"files\\\" arka ucuyla
@@ -165,39 +180,45 @@
 
   15. "allow to print `undefined` names (default)"
       - Severity: P2
-      - description: `undefined` 是 name-rev
-        实际输出的字面标记，不应翻译为“tanımlanmayan”，否则会误导用户；应保留原文与反引号。
+      - description: `undefined` is the literal marker emitted by name-rev and
+        must not be translated as “tanımlanmayan”, which would mislead users;
+        keep the original and the backticks.
       - suggest-msgstr: "`undefined` adların yazdırılmasına izin ver
         (varsayılan)"
 
   16. "cannot clone submodule '%s' without a URL"
       - Severity: P2
-      - description: 术语不一致：clone 在本文件统一译为“klonla-”，此处误用“içe aktar-”（导入）。
+      - description: Terminology inconsistency: clone is uniformly “klonla-” in
+        this file, but “içe aktar-” (import) is used here.
       - suggest-msgstr: "bir URL olmadan '%s' alt modülü klonlanamıyor"
 
   17. "command expects a revision range"
       - Severity: P2
-      - description: 一致性：range 在本文件其他条目译为“aralık”，此处用“erim”，建议统一为“revizyon
-        aralığı”。
+      - description: Consistency: range is rendered “aralık” in other entries of
+        this file but “erim” here; unify as “revizyon aralığı”.
       - suggest-msgstr: "komut, bir revizyon aralığı bekler"
 
   18. "exceeded maximum allowed tree depth"
       - Severity: P2
-      - description: 误译：depth 意为“深度”，译作“büyüklük”（大小/规模）改变了含义；本文件其他条目也使用“ağaç
-        derinliği”。
+      - description: Mistranslation: depth means “derinlik” (depth);
+        “büyüklük” (size/scale) changes the meaning. Other entries in the file
+        also use “ağaç derinliği”.
       - suggest-msgstr: "izin verilen azami ağaç derinliği aşıldı"
 
   19. "failed to get default branch for '%s'"
       - Severity: P2
-      - description: 标点错误：引号后多了一个撇号，应为 "%s" için（同文件其他条目均无此撇号）。
+      - description: Punctuation error: there is an extra apostrophe after the
+        quote; it should be "%s" için (other entries in the file have no such
+        apostrophe).
       - suggest-msgstr: "\\\"%s\\\" için varsayılan dal alınamadı"
 
   20. "git config get [<file-option>] [<display-option>] [--includes] [--all]
         [--regexp] [--value=<pattern>] [--fixed-value] [--default=<default>]
         [--url=<url>] <name>"
       - Severity: P2
-      - description: 占位符未翻译：相邻条目把 <display-option> 译为
-        <görüntü-seçeneği>，此处却保留英文，前后不一致。
+      - description: Untranslated placeholder: the adjacent entry renders
+        <display-option> as <görüntü-seçeneği>, but it is left in English here,
+        inconsistent.
       - suggest-msgstr: "git config get [<dosya-seçeneği>] [<görüntü-seçeneği>]
         [--includes] [--all] [--regexp] [--value=<dizgi>] [--fixed-value]
         [--default=<varsayılan>] [--url=<url>] <ad>"
@@ -205,77 +226,90 @@
   21. "git history split <commit> [--dry-run] [--update-refs=(branches|head)]
         [--[no-]gpg-sign[=<key-id>]] [--] [<pathspec>...]"
       - Severity: P2
-      - description: 术语不一致：同组条目（drop/fixup/reword/squash）均将 <key-id> 译为
-        <anahtar-kimliği>，此处用了 <anahtar-belirteci>。
+      - description: Terminology inconsistency: sibling entries (drop/fixup/
+        reword/squash) all render <key-id> as <anahtar-kimliği>, but
+        <anahtar-belirteci> is used here.
       - suggest-msgstr: "git history split <işleme> [--dry-run]
         [--update-refs=(branches|head)]\\n
         [--[no-]gpg-sign[=<anahtar-kimliği>]] [--] [<yol-belirteci>...]"
 
   22. "hook.jobs must be a positive integer or -1, ignoring: '%s'"
       - Severity: P2
-      - description: 语法错误：“-1 olmayı”应为“-1 olmalı”（动词被误写成名词宾格）。
+      - description: Grammar error: “-1 olmayı” should be “-1 olmalı” (the verb
+        was mistakenly written as an accusative noun).
       - suggest-msgstr: "hook.jobs, pozitif bir tam sayı veya -1 olmalı, yok
         sayılıyor: \\\"%s\\\""
 
   23. "ignore changes to submodules, optional when: all, dirty, untracked.
         (Default: all)"
       - Severity: P2
-      - description: 表达生硬：“optional when”直译为“isteğe bağlı ne zaman”，语义不通，应为“şu
-        durumlarda isteğe bağlı”。
+      - description: Awkward phrasing: “optional when” is literally rendered
+        “isteğe bağlı ne zaman”, which is ungrammatical; it should be “şu
+        durumlarda isteğe bağlı”.
       - suggest-msgstr: "alt modüllere olan değişiklikleri yok say, şu
         durumlarda isteğe bağlı: all (hepsi), dirty (kirli), untracked
         (izlenmeyen) (varsayılan: all)"
 
   24. "ignoring overly large gitattributes file '%s'"
       - Severity: P2
-      - description: 重复词：“dosyası”出现两次，应为“gitattributes dosyası "%s" yok
-        sayılıyor”。
+      - description: Duplicated word: “dosyası” appears twice; it should be
+        “gitattributes dosyası "%s" yok sayılıyor”.
       - suggest-msgstr: "pek büyük gitattributes dosyası \\\"%s\\\" yok
         sayılıyor"
 
   25. "ignoring overly large ignore-revs file '%s'"
       - Severity: P2
-      - description: 重复词：“dosyası”出现两次，应删除多余的一处。
+      - description: Duplicated word: “dosyası” appears twice; remove the extra
+        occurrence.
       - suggest-msgstr: "pek büyük ignore-revs dosyası \\\"%s\\\" yok sayılıyor"
 
   26. "ignoring suspicious submodule name: %s"
       - Severity: P2
-      - description: 漏译：原文为“suspicious submodule name”（可疑的子模块名称），译文漏掉“adı”（名称）。
+      - description: Omission: the original “suspicious submodule name” includes
+        “adı” (name), which the translation drops.
       - suggest-msgstr: "kuşku doğuran alt modül adı yok sayılıyor: %s"
 
   27. "missing space after > in ident string: %s"
       - Severity: P2
-      - description: 方向错误：原文为“>​ 之后缺少空格（after >）”，译文写成“>
-        之前（öncesi）”，应为“sonrası”。
+      - description: Direction error: the original says a space is missing after
+        “>” (after >), but the translation says “öncesi” (before); it should be
+        “sonrası”.
       - suggest-msgstr: "kimlik dizgesinde > sonrası boşluk eksik: %s"
 
   28. "not setting branch '%s' as its own upstream"
       - Severity: P2
-      - description: 语气错误：这是提示“未将分支设为其自身上游”的动作说明，不是“无法设置（ayarlanamaz）”；且相邻条目均用“a
-        yarlanmıyor”，应统一。
+      - description: Wrong tone: this states the action “not setting the branch
+        as its own upstream”, not “cannot be set (ayarlanamaz)”; adjacent
+        entries use “ayarlanmıyor”, so unify.
       - suggest-msgstr: "\\\"%s\\\" dalı kendi üst kaynağı olarak ayarlanmıyor"
 
   29. "prefixed path to initial superproject"
       - Severity: P2
-      - description: 句式错误：这是选项帮助文本（名词短语“带前缀的初始超级项目路径”），译文却写成过去时句子“路径被前缀到初始超级项目”。
+      - description: Sentence-form error: this is option help text (the noun
+        phrase “prefixed path to the initial superproject”), but the
+        translation renders it as a past-tense sentence “the path was prefixed
+        to the initial superproject”.
       - suggest-msgstr: "ilk üst projeye ön eklenmiş yol"
 
   30. "show the given destination prefix instead of \\\"b/\\\""
       - Severity: P2
-      - description: 误译与格式：destination
-        应为“hedef”（源/目标），此处误作“kaynak”（source）；且“\"b/\"”与“yerine”之间缺空格。
+      - description: Mistranslation and formatting: destination should be “hedef”
+        (target), but is wrongly “kaynak” (source); a space is also missing
+        between “\"b/\"” and “yerine”.
       - suggest-msgstr: "\\\"b/\\\" yerine verilmiş hedef ön ekini göster"
 
   31. "unknown ref storage format specified via %s: '%s'"
       - Severity: P2
-      - description: 拼写错误：“belirtilmeş”应为“belirtilmiş”（与同组条目保持一致）。
+      - description: Spelling error: “belirtilmeş” should be “belirtilmiş”
+        (consistent with sibling entries).
       - suggest-msgstr: "%s ile belirtilmiş bilinmeyen başvuru depolama biçimi:
         \\\"%s\\\""
 
   32. "use default prefixes a/ and b/"
       - Severity: P2
-      - description: 误译：原文意为“使用默认前缀 a/ 和 b/”，译文多出“ögelerinin”（条目的），把 a/、b/
-        变成了“条目的前缀”。
+      - description: Mistranslation: the original means “use the default prefixes
+        a/ and b/”; the translation adds “ögelerinin” (of entries), turning a/
+        and b/ into “the prefixes of entries”.
       - suggest-msgstr: "a/ ve b/ varsayılan ön eklerini kullan"
 
 For full review details, see the report JSON file
